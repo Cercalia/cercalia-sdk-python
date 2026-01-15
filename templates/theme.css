@@ -1,0 +1,35 @@
+/* Cercalia Brand Theme for pdoc */
+/* Based on Cercalia color palette */
+
+:root {
+    /* Light background using Cercalia Grey 50 */
+    --pdoc-background: #FAFAFA;
+}
+
+.pdoc {
+    /* Text colors - Using Cercalia Grey scale */
+    --text: #212121;              /* Grey 900 - Primary text */
+    --muted: #757575;             /* Grey 600 - Secondary text */
+    
+    /* Link colors - Using Cercalia Primary Green */
+    --link: #2E7D32;              /* Primary Green 800 - Links */
+    --link-hover: #1B5E20;        /* Primary Green 900 - Hover state */
+    
+    /* Code background - Light grey */
+    --code: #F5F5F5;              /* Grey 100 */
+    
+    /* Active/selected state - Light green for visibility */
+    --active: #81C784;            /* Success Light - Active elements */
+    
+    /* Accent colors for sidebar and borders */
+    --accent: #E0E0E0;            /* Grey 300 - Sidebar background */
+    --accent2: #BDBDBD;           /* Grey 400 - Borders and dividers */
+    
+    /* Navigation hover - Subtle green tint */
+    --nav-hover: rgba(46, 125, 50, 0.1);  /* Primary green with transparency */
+    
+    /* Code syntax highlighting - Cercalia colors */
+    --name: #1976D2;              /* Secondary Blue 700 - Class/function names */
+    --def: #2E7D32;               /* Primary Green 800 - Definitions */
+    --annotation: #1976D2;        /* Secondary Blue 700 - Type annotations */
+}

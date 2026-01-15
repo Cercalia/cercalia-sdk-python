@@ -1,0 +1,216 @@
+/* Cercalia Custom Styling for pdoc */
+/* Additional branding and refinements */
+
+/* ========================================
+   Logo Styling
+   ======================================== */
+
+/* Constrain logo dimensions in sidebar */
+nav.pdoc .logo {
+    max-width: 180px !important;
+    max-height: 60px !important;
+    width: auto;
+    height: auto;
+    margin: 1rem auto 1.5rem !important;
+    display: block;
+    object-fit: contain;
+}
+
+/* Logo link hover effect */
+nav.pdoc a:has(.logo):hover {
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+/* ========================================
+   Enhanced Alert Styles (Cercalia colors)
+   ======================================== */
+
+/* Success/Tip alerts - Primary Green */
+.pdoc .alert.tip,
+.pdoc .alert.success {
+    color: #1B5E20;              /* Primary Dark */
+    background-color: #E8F5E9;   /* Light green background */
+    border-color: #81C784;       /* Success Light */
+}
+
+/* Warning alerts - Cercalia Warning */
+.pdoc .alert.warning {
+    color: #E65100;              /* Warning Dark */
+    background-color: #FFF3E0;   /* Light orange background */
+    border-color: #FFB74D;       /* Warning Light */
+}
+
+/* Error alerts - Cercalia Error */
+.pdoc .alert.error,
+.pdoc .alert.danger {
+    color: #C62828;              /* Error Dark */
+    background-color: #FFEBEE;   /* Light red background */
+    border-color: #EF5350;       /* Error Light */
+}
+
+/* Note/Info alerts - Secondary Blue */
+.pdoc .alert.note,
+.pdoc .alert.info {
+    color: #0D47A1;              /* Secondary Dark */
+    background-color: #E3F2FD;   /* Light blue background */
+    border-color: #42A5F5;       /* Secondary Light */
+}
+
+/* ========================================
+   Navigation Enhancements
+   ======================================== */
+
+/* Sidebar header styling */
+nav.pdoc h2 {
+    color: #2E7D32;              /* Primary Green */
+    font-weight: 600;
+    border-bottom: 2px solid #BDBDBD;  /* Grey 400 */
+    padding-bottom: 0.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* First h2 (after logo) - less top margin */
+nav.pdoc h2:first-of-type {
+    margin-top: 0.5rem;
+}
+
+/* Navigation links */
+nav.pdoc a {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Module list button - Cercalia branding */
+nav.pdoc .module-list-button {
+    background-color: transparent;
+    border-color: #BDBDBD;       /* Grey 400 */
+    color: #2E7D32;              /* Primary Green */
+    font-weight: 500;
+}
+
+nav.pdoc .module-list-button:hover {
+    background-color: rgba(46, 125, 50, 0.08);
+    border-color: #2E7D32;       /* Primary Green */
+}
+
+/* Active navigation item */
+nav.pdoc li.current-module {
+    background-color: rgba(46, 125, 50, 0.1);
+    border-left: 3px solid #2E7D32;
+}
+
+/* ========================================
+   Content Area Refinements
+   ======================================== */
+
+/* Main heading with Cercalia green */
+main h1 {
+    color: #1B5E20;              /* Primary Dark */
+    border-bottom: 3px solid #2E7D32;
+}
+
+/* Secondary headings */
+main h2 {
+    color: #2E7D32;              /* Primary Green */
+}
+
+/* Code blocks - subtle green tint */
+.pdoc pre {
+    background-color: #F5F5F5;   /* Grey 100 */
+    border-left: 3px solid #81C784;  /* Success Light */
+}
+
+/* Inline code */
+.pdoc code {
+    background-color: #F5F5F5;   /* Grey 100 */
+    color: #1B5E20;              /* Primary Dark */
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+}
+
+/* ========================================
+   Buttons and Interactive Elements
+   ======================================== */
+
+/* Primary buttons */
+.pdoc .pdoc-button {
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.pdoc .pdoc-button:hover {
+    background-color: #2E7D32;   /* Primary Green */
+    color: white;
+    border-color: #2E7D32;
+}
+
+/* ========================================
+   Search Box
+   ======================================== */
+
+nav.pdoc input[type="search"] {
+    border: 1px solid #BDBDBD;   /* Grey 400 */
+    border-radius: 4px;
+    padding: 0.5rem;
+    transition: border-color 0.2s ease;
+}
+
+nav.pdoc input[type="search"]:focus {
+    border-color: #2E7D32;       /* Primary Green */
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.1);
+}
+
+/* ========================================
+   Table Styling
+   ======================================== */
+
+.pdoc table {
+    border-color: #E0E0E0;       /* Grey 300 */
+}
+
+.pdoc table thead {
+    background-color: #F5F5F5;   /* Grey 100 */
+    color: #2E7D32;              /* Primary Green */
+}
+
+.pdoc table tbody tr:hover {
+    background-color: rgba(46, 125, 50, 0.05);
+}
+
+/* ========================================
+   Accessibility & Focus States
+   ======================================== */
+
+/* Focus outline using Cercalia green */
+.pdoc a:focus,
+.pdoc button:focus,
+.pdoc input:focus {
+    outline: 2px solid #2E7D32;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   Mobile Responsiveness
+   ======================================== */
+
+@media (max-width: 769px) {
+    /* Logo smaller on mobile */
+    nav.pdoc .logo {
+        max-width: 140px !important;
+        max-height: 48px !important;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    /* Keep logo visible but smaller in print */
+    nav.pdoc .logo {
+        max-width: 120px !important;
+        max-height: 40px !important;
+    }
+}
