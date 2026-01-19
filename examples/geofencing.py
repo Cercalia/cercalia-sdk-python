@@ -23,9 +23,9 @@ sys.path.insert(0, "..")
 from cercalia import (
     CercaliaConfig,
     Coordinate,
-    GeofencingService,
-    GeofenceShape,
     GeofencePoint,
+    GeofenceShape,
+    GeofencingService,
 )
 
 # Configuration

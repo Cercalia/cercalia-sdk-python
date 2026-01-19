@@ -17,9 +17,9 @@ sys.path.insert(0, "..")
 
 from cercalia import (
     CercaliaConfig,
-    GeomentService,
     GeomentMunicipalityOptions,
     GeomentPostalCodeOptions,
+    GeomentService,
 )
 
 # Configuration

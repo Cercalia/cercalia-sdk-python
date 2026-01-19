@@ -16,9 +16,9 @@ sys.path.insert(0, "..")
 from cercalia import (
     CercaliaConfig,
     Coordinate,
-    SnapToRoadService,
-    SnapToRoadPoint,
     SnapToRoadOptions,
+    SnapToRoadPoint,
+    SnapToRoadService,
 )
 
 # Configuration

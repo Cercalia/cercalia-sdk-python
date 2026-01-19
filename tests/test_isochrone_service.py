@@ -193,9 +193,11 @@ class TestErrorHandling:
 
     def test_invalid_coordinates(self, service: IsochroneService) -> None:
         """Should handle invalid coordinates gracefully."""
+        from cercalia.types.common import CercaliaError
+
         invalid_coord = Coordinate(lat=999, lng=999)
 
-        with pytest.raises(Exception):
+        with pytest.raises(CercaliaError):
             service.calculate(invalid_coord, IsochroneOptions(value=10))
 
     def test_zero_value(self, service: IsochroneService) -> None:

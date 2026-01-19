@@ -13,7 +13,6 @@ from cercalia.services.routing_service import RoutingService
 from cercalia.types.common import Coordinate
 from cercalia.types.routing import RoutingOptions
 
-
 # Test configuration
 config = CercaliaConfig(
     api_key=os.environ["CERCALIA_API_KEY"],
@@ -80,9 +79,11 @@ class TestRoutingService:
 
     def test_invalid_coordinates(self, service: RoutingService) -> None:
         """Should throw error for invalid coordinates."""
+        from cercalia.types.common import CercaliaError
+
         invalid = Coordinate(lat=999, lng=999)
 
-        with pytest.raises(Exception):  # Could be CercaliaError or ValueError
+        with pytest.raises(CercaliaError):
             service.calculate_route(BARCELONA, invalid)
 
     def test_truck_restrictions(self, service: RoutingService) -> None:
@@ -130,11 +131,11 @@ class TestLogisticsTruckRouting:
 
     def test_wide_truck(self, service: RoutingService) -> None:
         """Should potentially return a different route for a very wide truck (3m)."""
-        normal_truck = service.calculate_route(
-            BARCELONA,
-            MADRID,
-            RoutingOptions(vehicle_type="truck", truck_width=200),  # 2m
-        )
+        # _normal_truck = service.calculate_route(
+        #     BARCELONA,
+        #     MADRID,
+        #     RoutingOptions(vehicle_type="truck", truck_width=200),  # 2m
+        # )
         wide_truck = service.calculate_route(
             BARCELONA,
             MADRID,

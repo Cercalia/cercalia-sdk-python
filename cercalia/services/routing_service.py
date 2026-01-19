@@ -5,7 +5,7 @@ Provides route calculation with support for cars, trucks, and walking.
 """
 
 import re
-from typing import Optional
+from typing import Dict, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import ensure_cercalia_array, get_cercalia_attr, get_cercalia_value
@@ -32,6 +32,10 @@ class RoutingService(CercaliaClient):
         ... )
         >>> print(f"Distance: {result.distance / 1000:.1f} km")
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Routing"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -83,7 +87,7 @@ class RoutingService(CercaliaClient):
         """
         options = options or RoutingOptions()
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "route",
             "v": "1",
             "srs": "EPSG:4326",
@@ -175,7 +179,7 @@ class RoutingService(CercaliaClient):
         origin: Coordinate,
         destination: Coordinate,
         vehicle_type: Optional[VehicleType] = None,
-    ) -> dict[str, float]:
+    ) -> Dict[str, float]:
         """
         Get distance and time between two points (quick calculation without geometry).
 
@@ -195,7 +199,7 @@ class RoutingService(CercaliaClient):
             >>> print(f"Distance: {result['distance'] / 1000:.1f} km")
             >>> print(f"Duration: {result['duration'] / 60:.0f} minutes")
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "route",
             "v": "1",
             "srs": "EPSG:4326",
@@ -220,7 +224,7 @@ class RoutingService(CercaliaClient):
 
     def _add_truck_restriction(
         self,
-        params: dict[str, str],
+        params: Dict[str, str],
         key: str,
         block_value: Optional[bool],
         avoid_value: Optional[bool],

@@ -14,7 +14,7 @@ Example:
     ... )
 """
 
-from typing import Literal, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -196,7 +196,7 @@ class PoiNearestOptions(BaseModel):
         validate_assignment=True,
     )
 
-    categories: list[PoiCategoryCode] = Field(..., description="POI category codes to search for")
+    categories: List[PoiCategoryCode] = Field(..., description="POI category codes to search for")
     limit: Optional[int] = Field(None, description="Maximum number of results")
     radius: Optional[int] = Field(None, description="Search radius in meters")
 
@@ -233,7 +233,7 @@ class PoiNearestWithRoutingOptions(BaseModel):
         validate_assignment=True,
     )
 
-    categories: list[PoiCategoryCode] = Field(..., description="POI category codes to search for")
+    categories: List[PoiCategoryCode] = Field(..., description="POI category codes to search for")
     weight: PoiRouteWeight = Field(..., description="Route optimization weight")
     limit: Optional[int] = Field(None, description="Maximum number of results")
     radius: Optional[int] = Field(None, description="Search radius in meters")
@@ -275,7 +275,7 @@ class PoiAlongRouteOptions(BaseModel):
 
     route_id: str = Field(..., description="Route ID from previous routing calculation")
     route_weight: PoiRouteWeight = Field(..., description="Route weight used in calculation")
-    categories: list[PoiCategoryCode] = Field(..., description="POI category codes to search for")
+    categories: List[PoiCategoryCode] = Field(..., description="POI category codes to search for")
     buffer: Optional[int] = Field(None, description="Buffer distance from route in meters")
     tolerance: Optional[int] = Field(None, description="Route tolerance value")
 
@@ -331,7 +331,7 @@ class PoiInExtentOptions(BaseModel):
         validate_assignment=True,
     )
 
-    categories: list[PoiCategoryCode] = Field(..., description="POI category codes to search for")
+    categories: List[PoiCategoryCode] = Field(..., description="POI category codes to search for")
     include_map: Optional[bool] = Field(None, description="Include map image data")
     grid_size: Optional[int] = Field(None, description="Grid size for zoom-level filtering")
 
@@ -360,7 +360,7 @@ class PoiInPolygonOptions(BaseModel):
         validate_assignment=True,
     )
 
-    categories: list[PoiCategoryCode] = Field(..., description="POI category codes to search for")
+    categories: List[PoiCategoryCode] = Field(..., description="POI category codes to search for")
     wkt: str = Field(..., description="WKT polygon geometry")
 
 
@@ -438,11 +438,11 @@ class WeatherForecast(BaseModel):
     location_name: str = Field(..., description="Location name")
     coord: Coordinate = Field(..., description="Location coordinates")
     last_update: Optional[str] = Field(None, description="Last update timestamp")
-    forecasts: list[WeatherDayForecast] = Field(..., description="Daily forecasts (up to 6 days)")
+    forecasts: List[WeatherDayForecast] = Field(..., description="Daily forecasts (up to 6 days)")
 
 
 # Sky condition codes mapping
-SKY_CONDITIONS: dict[int, str] = {
+SKY_CONDITIONS: Dict[int, str] = {
     11: "Clear",
     12: "Slightly cloudy",
     13: "Cloudy intervals",
@@ -477,7 +477,7 @@ SKY_CONDITIONS: dict[int, str] = {
 }
 
 # POI category names mapping
-POI_CATEGORY_NAMES: dict[str, str] = {
+POI_CATEGORY_NAMES: Dict[str, str] = {
     "C001": "Gas station",
     "C002": "Parking & rest area",
     "C003": "Service area",

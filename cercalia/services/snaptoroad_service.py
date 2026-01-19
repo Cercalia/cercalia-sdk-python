@@ -6,7 +6,7 @@ This service matches raw GPS coordinates to the road network, providing
 vehicle tracking, and trip analysis applications.
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import (
@@ -44,6 +44,10 @@ class SnapToRoadService(CercaliaClient):
     - Road usage statistics
     """
 
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "SnapToRoad"
+
     def __init__(self, config: CercaliaConfig) -> None:
         """
         Initialize the SnapToRoad service.
@@ -55,7 +59,7 @@ class SnapToRoadService(CercaliaClient):
 
     def match(
         self,
-        points: list[SnapToRoadPoint],
+        points: List[SnapToRoadPoint],
         options: Optional[SnapToRoadOptions] = None,
     ) -> SnapToRoadResult:
         """
@@ -80,7 +84,7 @@ class SnapToRoadService(CercaliaClient):
 
         options = options or SnapToRoadOptions()
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "geomtrack",
             "srs": "EPSG:4326",
         }
@@ -136,7 +140,7 @@ class SnapToRoadService(CercaliaClient):
 
     def match_with_groups(
         self,
-        points: list[Coordinate],
+        points: List[Coordinate],
         group_size: int = 10,
         options: Optional[SnapToRoadOptions] = None,
     ) -> SnapToRoadResult:
@@ -166,7 +170,7 @@ class SnapToRoadService(CercaliaClient):
 
     def match_with_speeding_detection(
         self,
-        points: list[SnapToRoadPoint],
+        points: List[SnapToRoadPoint],
         tolerance_kmh: int = 10,
     ) -> SnapToRoadResult:
         """
@@ -188,7 +192,7 @@ class SnapToRoadService(CercaliaClient):
 
     def match_simplified(
         self,
-        points: list[SnapToRoadPoint],
+        points: List[SnapToRoadPoint],
         tolerance: int = 50,
     ) -> SnapToRoadResult:
         """
@@ -210,7 +214,7 @@ class SnapToRoadService(CercaliaClient):
     # PRIVATE HELPERS
     # ============================================
 
-    def _build_track_string(self, points: list[SnapToRoadPoint]) -> str:
+    def _build_track_string(self, points: List[SnapToRoadPoint]) -> str:
         """
         Build the track parameter string from GPS points.
 
@@ -222,7 +226,7 @@ class SnapToRoadService(CercaliaClient):
         - @@speed (optional - speed in km/h)
         - @@@attribute (optional - grouping identifier)
         """
-        result_parts: list[str] = []
+        result_parts: List[str] = []
 
         for p in points:
             # Start with coordinates
@@ -248,7 +252,7 @@ class SnapToRoadService(CercaliaClient):
 
         return ",".join(result_parts)
 
-    def _parse_response(self, data: dict[str, Any]) -> SnapToRoadResult:
+    def _parse_response(self, data: Dict[str, Any]) -> SnapToRoadResult:
         """
         Parse the Cercalia geomtrack API response.
 
@@ -282,7 +286,7 @@ class SnapToRoadService(CercaliaClient):
 
         return SnapToRoadResult(segments=segments, total_distance=total_distance)
 
-    def _parse_segment(self, g: dict[str, Any]) -> SnapToRoadSegment:
+    def _parse_segment(self, g: Dict[str, Any]) -> SnapToRoadSegment:
         """Parse a single geometry segment from the response."""
         # Extract WKT - handle different response formats
         wkt_value = get_cercalia_value(g.get("wkt"))

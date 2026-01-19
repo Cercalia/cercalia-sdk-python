@@ -7,7 +7,7 @@ Cercalia API uses a specific JSON format where:
 - All responses are wrapped in a `cercalia` root object
 """
 
-from typing import Any, Optional, TypedDict, Union
+from typing import Any, List, Optional, TypedDict, Union
 
 from pydantic import BaseModel, Field
 
@@ -218,7 +218,7 @@ def get_cercalia_value(obj: Optional[Any]) -> Optional[str]:
     return None
 
 
-def ensure_cercalia_array(item: Optional[Any]) -> list[Any]:
+def ensure_cercalia_array(item: Optional[Any]) -> List[Any]:
     """
     Ensure array from Cercalia response.
 

@@ -7,7 +7,7 @@ Provides retry logic with exponential backoff for API calls.
 import time
 from collections.abc import Callable
 from functools import wraps
-from typing import Any, Optional, TypeVar
+from typing import Any, List, Optional, TypeVar
 
 from .logger import logger
 
@@ -126,7 +126,7 @@ def retry_request(
 
 
 def with_retry_alternatives(
-    attempts: list[Callable[[], Optional[T]]],
+    attempts: List[Callable[[], Optional[T]]],
     log_retries: bool = True,
     operation_name: str = "operation",
 ) -> Optional[T]:

@@ -9,7 +9,6 @@ Examples based on the official API documentation:
 4. Multiple categories search
 """
 
-import json
 import sys
 
 sys.path.insert(0, "..")
@@ -17,8 +16,8 @@ sys.path.insert(0, "..")
 from cercalia import (
     CercaliaConfig,
     Coordinate,
-    ProximityService,
     ProximityOptions,
+    ProximityService,
 )
 
 # Configuration

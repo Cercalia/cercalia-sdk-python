@@ -5,7 +5,7 @@ This service provides methods to search for nearest POIs based on location,
 optionally including routing information.
 """
 
-from typing import Any, Literal
+from typing import Any, Dict, Literal
 
 from ..config import CercaliaConfig
 from ..types.api_response import (
@@ -26,6 +26,10 @@ class ProximityService(CercaliaClient):
     Provides methods to find nearest points of interest from a given location,
     with optional routing distance/time calculations.
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Proximity"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -49,7 +53,7 @@ class ProximityService(CercaliaClient):
         Raises:
             CercaliaError: If the API returns an error
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
             "mo": f"{options.center.lat},{options.center.lng}",
@@ -129,7 +133,7 @@ class ProximityService(CercaliaClient):
             )
         )
 
-    def _parse_response(self, data: dict[str, Any], center: Coordinate) -> ProximityResult:
+    def _parse_response(self, data: Dict[str, Any], center: Coordinate) -> ProximityResult:
         """
         Parse the API response into a ProximityResult.
 
@@ -159,7 +163,7 @@ class ProximityService(CercaliaClient):
             total_found=len(items),
         )
 
-    def _parse_item(self, poi: dict[str, Any]) -> ProximityItem:
+    def _parse_item(self, poi: Dict[str, Any]) -> ProximityItem:
         """
         Parse a single POI from the API response.
 
@@ -242,7 +246,7 @@ class ProximityService(CercaliaClient):
 
         return item
 
-    def _parse_geographic_element(self, ge: dict[str, Any]) -> PoiGeographicElement:
+    def _parse_geographic_element(self, ge: Dict[str, Any]) -> PoiGeographicElement:
         """
         Parse geographic element (address) from POI.
 

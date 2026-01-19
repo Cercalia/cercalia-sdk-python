@@ -4,7 +4,7 @@ Isochrone service for Cercalia SDK.
 Provides isochrone (service area) calculations using Cercalia API.
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import get_cercalia_attr, get_cercalia_value
@@ -41,6 +41,10 @@ class IsochroneService(CercaliaClient):
         ...     IsochroneOptions(value=1000, weight="distance")
         ... )
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Isochrone"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -83,7 +87,7 @@ class IsochroneService(CercaliaClient):
         # - distance: meters (no conversion)
         api_value = options.value * 60 * 1000 if weight == "time" else options.value
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "isochrone",
             "mo": f"{center.lng},{center.lat}",
             "isolevels": str(api_value),
@@ -109,9 +113,9 @@ class IsochroneService(CercaliaClient):
     def calculate_multiple(
         self,
         center: Coordinate,
-        values: list[int],
+        values: List[int],
         options: Optional[IsochroneMultipleOptions] = None,
-    ) -> list[IsochroneResult]:
+    ) -> List[IsochroneResult]:
         """
         Calculate multiple isochrones (concentric service areas).
 
@@ -147,7 +151,7 @@ class IsochroneService(CercaliaClient):
         # Convert values to API format
         api_values = [v * 60 * 1000 for v in values] if weight == "time" else values
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "isochrone",
             "mo": f"{center.lng},{center.lat}",
             "isolevels": ",".join(str(v) for v in api_values),
@@ -174,7 +178,7 @@ class IsochroneService(CercaliaClient):
 
     def _map_isochrone_level(
         self,
-        level: dict[str, Any],
+        level: Dict[str, Any],
         center: Coordinate,
         value: int,
         weight: IsochroneWeight,

@@ -5,7 +5,7 @@ Provides address geocoding, road milestone geocoding, and postal code lookup.
 """
 
 import re
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import get_cercalia_attr, get_cercalia_value
@@ -39,6 +39,10 @@ class GeocodingService(CercaliaClient):
         >>> print(results[0].coord)
     """
 
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Geocoding"
+
     def __init__(self, config: CercaliaConfig) -> None:
         """
         Initialize the geocoding service.
@@ -48,7 +52,7 @@ class GeocodingService(CercaliaClient):
         """
         super().__init__(config)
 
-    def geocode(self, options: GeocodingOptions) -> list[GeocodingCandidate]:
+    def geocode(self, options: GeocodingOptions) -> List[GeocodingCandidate]:
         """
         Geocode an address using Cercalia API.
 
@@ -68,7 +72,7 @@ class GeocodingService(CercaliaClient):
             ...     country_code="ESP"
             ... ))
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "cand",
             "detcand": "1",
             "priorityfilter": "1",
@@ -134,12 +138,15 @@ class GeocodingService(CercaliaClient):
 
                 if is_country and (options.locality or options.street or options.postal_code):
                     # Allow if locality matches or is very short (like country code)
-                    if options.locality and name_val:
-                        if (
+                    if (
+                        options.locality
+                        and name_val
+                        and (
                             options.locality.lower() == name_val.lower()
                             or len(options.locality) <= 3
-                        ):
-                            valid_candidates.append(cand)
+                        )
+                    ):
+                        valid_candidates.append(cand)
                     continue
 
                 valid_candidates.append(cand)
@@ -158,7 +165,7 @@ class GeocodingService(CercaliaClient):
         road_name: str,
         km: float,
         options: Optional[GeocodingOptions] = None,
-    ) -> list[GeocodingCandidate]:
+    ) -> List[GeocodingCandidate]:
         """
         Geocode a road milestone (PK).
 
@@ -176,7 +183,7 @@ class GeocodingService(CercaliaClient):
         """
         options = options or GeocodingOptions()
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "cand",
             "detcand": "1",
             "rdn": road_name,
@@ -249,7 +256,7 @@ class GeocodingService(CercaliaClient):
         self,
         postal_code: str,
         country_code: str = "ESP",
-    ) -> list[PostalCodeCity]:
+    ) -> List[PostalCodeCity]:
         """
         Get list of cities related to a postal code.
 
@@ -265,7 +272,7 @@ class GeocodingService(CercaliaClient):
             >>> for city in cities:
             ...     print(city.name, city.municipality)
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "rqge": "ctpcode",
             "ctryc": country_code.upper(),
@@ -310,7 +317,7 @@ class GeocodingService(CercaliaClient):
             logger.error(f"[GeocodeCitiesByPostalCode] Error: {e}")
             raise
 
-    def _map_candidate(self, cand: dict[str, Any]) -> GeocodingCandidate:
+    def _map_candidate(self, cand: Dict[str, Any]) -> GeocodingCandidate:
         """Map raw API candidate to GeocodingCandidate model."""
         ge = cand["ge"]
         type_val = get_cercalia_attr(ge, "type")
@@ -363,7 +370,7 @@ class GeocodingService(CercaliaClient):
             return "address"
 
         type_lower = type_val.lower()
-        type_map: dict[str, GeocodingCandidateType] = {
+        type_map: Dict[str, GeocodingCandidateType] = {
             "poi": "poi",
             "ct": "locality",
             "municipality": "municipality",

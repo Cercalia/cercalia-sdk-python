@@ -4,7 +4,7 @@ POI service for Cercalia SDK.
 Provides Points of Interest search using Cercalia API.
 """
 
-from typing import Any, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 
 from ..config import CercaliaConfig
 from ..types.api_response import get_cercalia_attr, get_cercalia_value
@@ -48,14 +48,11 @@ class PoiService(CercaliaClient):
         >>>
         >>> # Search with routing
         >>> pois = service.search_nearest_with_routing(
-        ...     Coordinate(lat=40.3691, lng=-3.589),
-        ...     PoiNearestWithRoutingOptions(
-        ...         categories=["C001"],
-        ...         weight="time",
-        ...         limit=5
-        ...     )
-        ... )
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "POI"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -66,7 +63,7 @@ class PoiService(CercaliaClient):
         """
         super().__init__(config)
 
-    def search_nearest(self, center: Coordinate, options: PoiNearestOptions) -> list[Poi]:
+    def search_nearest(self, center: Coordinate, options: PoiNearestOptions) -> List[Poi]:
         """
         Get the nearest POIs by straight-line distance.
 
@@ -83,7 +80,7 @@ class PoiService(CercaliaClient):
             ...     PoiNearestOptions(categories=["C001"], limit=2, radius=10000)
             ... )
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
             "mo": f"{center.lat},{center.lng}",
@@ -106,7 +103,7 @@ class PoiService(CercaliaClient):
 
     def search_nearest_with_routing(
         self, center: Coordinate, options: PoiNearestWithRoutingOptions
-    ) -> list[Poi]:
+    ) -> List[Poi]:
         """
         Get the nearest POIs using routing distance/time.
 
@@ -127,7 +124,7 @@ class PoiService(CercaliaClient):
             ...     )
             ... )
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
             "mo": f"{center.lat},{center.lng}",
@@ -154,7 +151,7 @@ class PoiService(CercaliaClient):
                 return []
             raise
 
-    def search_along_route(self, options: PoiAlongRouteOptions) -> list[Poi]:
+    def search_along_route(self, options: PoiAlongRouteOptions) -> List[Poi]:
         """
         Get POIs along a route.
 
@@ -174,7 +171,7 @@ class PoiService(CercaliaClient):
             ...     )
             ... )
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "geom",
             "routeid": options.route_id,
             "routeweight": options.route_weight,
@@ -194,7 +191,7 @@ class PoiService(CercaliaClient):
                 return []
             raise
 
-    def search_in_extent(self, extent: MapExtent, options: PoiInExtentOptions) -> list[Poi]:
+    def search_in_extent(self, extent: MapExtent, options: PoiInExtentOptions) -> List[Poi]:
         """
         Get POIs inside a map extent.
 
@@ -219,7 +216,7 @@ class PoiService(CercaliaClient):
             f"{extent.lower_right.lat},{extent.lower_right.lng}"
         )
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "map",
             "map": "1" if options.include_map else "0",
             "extent": extent_str,
@@ -242,7 +239,7 @@ class PoiService(CercaliaClient):
                 return []
             raise
 
-    def search_in_polygon(self, options: PoiInPolygonOptions) -> list[Poi]:
+    def search_in_polygon(self, options: PoiInPolygonOptions) -> List[Poi]:
         """
         Get POIs inside a polygon.
 
@@ -260,7 +257,7 @@ class PoiService(CercaliaClient):
             ...     )
             ... )
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "cs": "4326",
             "rqpoicats": ",".join(options.categories),
@@ -293,7 +290,7 @@ class PoiService(CercaliaClient):
             ...     for day in forecast.forecasts:
             ...         print(f"{day.date}: {day.temperature_max}°C")
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
             "mo": f"{center.lat},{center.lng}",
@@ -315,7 +312,7 @@ class PoiService(CercaliaClient):
         error_str = str(error)
         return "30006" in error_str
 
-    def _parse_poi_response(self, data: dict[str, Any]) -> list[Poi]:
+    def _parse_poi_response(self, data: Dict[str, Any]) -> List[Poi]:
         """Parse standard proximity POI response."""
         cercalia = data.get("cercalia", data)
 
@@ -341,7 +338,7 @@ class PoiService(CercaliaClient):
         poi_array = pois if isinstance(pois, list) else [pois]
         return [self._parse_poi(poi) for poi in poi_array]
 
-    def _parse_geom_poi_response(self, data: dict[str, Any]) -> list[Poi]:
+    def _parse_geom_poi_response(self, data: Dict[str, Any]) -> List[Poi]:
         """Parse geometry (route) POI response."""
         cercalia = data.get("cercalia", data)
 
@@ -366,7 +363,7 @@ class PoiService(CercaliaClient):
         poi_array = pois if isinstance(pois, list) else [pois]
         return [self._parse_poi(poi) for poi in poi_array]
 
-    def _parse_map_poi_response(self, data: dict[str, Any], use_grid_filter: bool) -> list[Poi]:
+    def _parse_map_poi_response(self, data: Dict[str, Any], use_grid_filter: bool) -> List[Poi]:
         """Parse map extent POI response."""
         cercalia = data.get("cercalia", data)
 
@@ -398,7 +395,7 @@ class PoiService(CercaliaClient):
         poi_array = pois if isinstance(pois, list) else [pois]
         return [self._parse_poi(poi) for poi in poi_array]
 
-    def _parse_poi(self, poi: dict[str, Any]) -> Poi:
+    def _parse_poi(self, poi: Dict[str, Any]) -> Poi:
         """Parse a single POI from API response."""
         # Validate coordinates exist (Golden Rule #3: Strict Coordinates)
         coord = poi.get("coord", {})
@@ -470,7 +467,7 @@ class PoiService(CercaliaClient):
 
         return result
 
-    def _parse_geographic_element(self, ge: dict[str, Any]) -> PoiGeographicElement:
+    def _parse_geographic_element(self, ge: Dict[str, Any]) -> PoiGeographicElement:
         """Parse geographic element from POI."""
         result = PoiGeographicElement()
 
@@ -506,7 +503,7 @@ class PoiService(CercaliaClient):
 
         return result
 
-    def _parse_weather_response(self, data: dict[str, Any]) -> Optional[WeatherForecast]:
+    def _parse_weather_response(self, data: Dict[str, Any]) -> Optional[WeatherForecast]:
         """Parse weather forecast response."""
         cercalia = data.get("cercalia", data)
 
@@ -551,7 +548,7 @@ class PoiService(CercaliaClient):
 
     def _parse_weather_info(
         self, info: str
-    ) -> dict[str, Optional[Union[str, list[WeatherDayForecast]]]]:
+    ) -> Dict[str, Optional[Union[str, List[WeatherDayForecast]]]]:
         """Parse weather info string into structured forecast data."""
         if not info:
             return {"last_update": None, "days": []}
@@ -561,7 +558,7 @@ class PoiService(CercaliaClient):
             return {"last_update": None, "days": []}
 
         last_update = parts[0]
-        days: list[WeatherDayForecast] = []
+        days: List[WeatherDayForecast] = []
 
         i = 1
         day_num = 1

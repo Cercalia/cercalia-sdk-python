@@ -23,12 +23,12 @@ from cercalia import (
     PoiService,
 )
 from cercalia.types.poi import (
-    PoiNearestOptions,
-    PoiNearestWithRoutingOptions,
+    MapExtent,
     PoiAlongRouteOptions,
     PoiInExtentOptions,
     PoiInPolygonOptions,
-    MapExtent,
+    PoiNearestOptions,
+    PoiNearestWithRoutingOptions,
 )
 
 # Configuration

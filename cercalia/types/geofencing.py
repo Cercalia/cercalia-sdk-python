@@ -18,7 +18,7 @@ Example:
     ... ]
 """
 
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -145,7 +145,7 @@ class GeofenceMatch(BaseModel):
 
     shape_id: str = Field(..., description="Unique identifier of the shape")
     shape_wkt: str = Field(..., description="WKT representation of the shape")
-    points_inside: list[GeofencePointMatch] = Field(
+    points_inside: List[GeofencePointMatch] = Field(
         ..., description="Points that are inside this shape"
     )
 
@@ -175,7 +175,7 @@ class GeofenceResult(BaseModel):
         validate_assignment=True,
     )
 
-    matches: list[GeofenceMatch] = Field(..., description="Shapes that contain at least one point")
+    matches: List[GeofenceMatch] = Field(..., description="Shapes that contain at least one point")
     total_points_checked: Optional[int] = Field(None, description="Total number of points checked")
     total_shapes_checked: Optional[int] = Field(None, description="Total number of shapes checked")
 

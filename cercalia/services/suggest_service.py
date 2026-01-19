@@ -4,7 +4,7 @@ Suggest service for Cercalia SDK.
 Provides address and POI autocomplete using Cercalia Suggest API.
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 from urllib.parse import urlencode
 
 import requests
@@ -67,6 +67,10 @@ class SuggestService(CercaliaClient):
         ... ))
     """
 
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Suggest"
+
     def __init__(self, config: CercaliaConfig) -> None:
         """
         Initialize the suggest service.
@@ -76,7 +80,7 @@ class SuggestService(CercaliaClient):
         """
         super().__init__(config)
 
-    def search(self, options: SuggestOptions) -> list[SuggestResult]:
+    def search(self, options: SuggestOptions) -> List[SuggestResult]:
         """
         Search for address/POI suggestions based on partial text input.
 
@@ -108,7 +112,7 @@ class SuggestService(CercaliaClient):
         if not options.text or len(options.text) < 1:
             return []
 
-        params: dict[str, str] = {"t": options.text}
+        params: Dict[str, str] = {"t": options.text}
 
         # Geographic type filter
         if options.geo_type:
@@ -149,7 +153,7 @@ class SuggestService(CercaliaClient):
             logger.error(f"[SuggestService] Search error: {e}")
             raise
 
-    def search_streets(self, text: str, country_code: Optional[str] = None) -> list[SuggestResult]:
+    def search_streets(self, text: str, country_code: Optional[str] = None) -> List[SuggestResult]:
         """
         Search for street suggestions only.
 
@@ -167,7 +171,7 @@ class SuggestService(CercaliaClient):
         """
         return self.search(SuggestOptions(text=text, geo_type="st", country_code=country_code))
 
-    def search_cities(self, text: str, country_code: Optional[str] = None) -> list[SuggestResult]:
+    def search_cities(self, text: str, country_code: Optional[str] = None) -> List[SuggestResult]:
         """
         Search for city/locality suggestions only.
 
@@ -191,8 +195,8 @@ class SuggestService(CercaliaClient):
         country_code: Optional[str] = None,
         center: Optional[Coordinate] = None,
         radius: Optional[float] = None,
-        poi_categories: Optional[list[str]] = None,
-    ) -> list[SuggestResult]:
+        poi_categories: Optional[List[str]] = None,
+    ) -> List[SuggestResult]:
         """
         Search for POI suggestions only.
 
@@ -258,7 +262,7 @@ class SuggestService(CercaliaClient):
             ... ))
             >>> print(location.coord)  # Coordinate(lat=41.41, lng=2.18)
         """
-        params: dict[str, str] = {}
+        params: Dict[str, str] = {}
 
         if options.city_code:
             params["ctc"] = options.city_code
@@ -345,8 +349,8 @@ class SuggestService(CercaliaClient):
         )
 
     def _request_suggest(
-        self, params: dict[str, str], operation_name: str = "SuggestService"
-    ) -> dict[str, Any]:
+        self, params: Dict[str, str], operation_name: str = "SuggestService"
+    ) -> Dict[str, Any]:
         """
         Custom request method for Suggest API (uses Solr JSON format).
         """
@@ -354,7 +358,7 @@ class SuggestService(CercaliaClient):
         url = f"{SUGGEST_BASE_URL}?{urlencode(all_params)}"
         logger.debug(f"[{operation_name}] Request URL: {url}")
 
-        def make_request() -> dict[str, Any]:
+        def make_request() -> Dict[str, Any]:
             response = requests.get(url, timeout=30)
 
             if not response.ok:
@@ -388,7 +392,7 @@ class SuggestService(CercaliaClient):
             operation_name=operation_name,
         )
 
-    def _parse_suggest_response(self, data: dict[str, Any]) -> list[SuggestResult]:
+    def _parse_suggest_response(self, data: Dict[str, Any]) -> List[SuggestResult]:
         """Parse the Suggest API response into normalized SuggestResult array."""
         # Handle error responses
         if data.get("responseHeader", {}).get("status", 0) != 0:
@@ -402,7 +406,7 @@ class SuggestService(CercaliaClient):
 
         return [self._parse_suggestion(doc) for doc in docs]
 
-    def _parse_suggestion(self, s: dict[str, Any]) -> SuggestResult:
+    def _parse_suggestion(self, s: Dict[str, Any]) -> SuggestResult:
         """Parse a single suggestion document from Solr response."""
         id_val = s.get("id", "")
 
@@ -519,9 +523,9 @@ class SuggestService(CercaliaClient):
 
         return result
 
-    def _build_display_text(self, s: dict[str, Any]) -> str:
+    def _build_display_text(self, s: Dict[str, Any]) -> str:
         """Build a human-readable display text from suggestion fields."""
-        parts: list[str] = []
+        parts: List[str] = []
 
         # Street (use descripcion which includes type like "Carrer de Provença")
         street = s.get("calle_descripcion") or s.get("calle_nombre")
@@ -556,7 +560,7 @@ class SuggestService(CercaliaClient):
 
         return ", ".join(parts)
 
-    def _determine_type(self, s: dict[str, Any]) -> str:
+    def _determine_type(self, s: Dict[str, Any]) -> str:
         """Determine the type of suggestion based on available fields."""
         # POI type
         if s.get("poi_id") or s.get("poi_cat") or s.get("category_id"):
@@ -589,7 +593,7 @@ class SuggestService(CercaliaClient):
         except (ValueError, TypeError):
             return None
 
-    def _parse_geocode_response(self, data: dict[str, Any]) -> SuggestGeocodeResult:
+    def _parse_geocode_response(self, data: Dict[str, Any]) -> SuggestGeocodeResult:
         """Parse geocode response into normalized result."""
         # Check for API error status
         if data.get("responseHeader", {}).get("status", 0) != 0:

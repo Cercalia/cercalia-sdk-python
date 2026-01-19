@@ -4,8 +4,8 @@ Base Cercalia API client.
 Provides the foundation for all Cercalia service implementations.
 """
 
-from abc import ABC
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any, Dict, Optional
 from urllib.parse import urlencode
 
 import requests
@@ -27,6 +27,15 @@ class CercaliaClient(ABC):
     All Cercalia services should inherit from this class.
     """
 
+    @abstractmethod
+    def _service_name(self) -> str:
+        """
+        Return the name of the service for logging purposes.
+
+        This method must be implemented by all subclasses.
+        """
+        pass
+
     def __init__(self, config: CercaliaConfig) -> None:
         """
         Initialize the Cercalia client.
@@ -38,10 +47,10 @@ class CercaliaClient(ABC):
 
     def _request(
         self,
-        params: dict[str, str],
+        params: Dict[str, str],
         operation_name: str = "Cercalia Request",
         base_url: Optional[str] = None,
-    ) -> dict[str, Any]:
+    ) -> Dict[str, Any]:
         """
         Make a request to the Cercalia API.
 
@@ -71,7 +80,7 @@ class CercaliaClient(ABC):
         url = f"{base_url or self.config.base_url}?{urlencode(all_params)}"
         logger.debug(f"[{operation_name}] Request URL: {url}")
 
-        def make_request() -> dict[str, Any]:
+        def make_request() -> Dict[str, Any]:
             response = requests.get(url, timeout=30)
 
             if not response.ok:

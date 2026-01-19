@@ -13,7 +13,6 @@ from cercalia.services.reversegeocoding_service import ReverseGeocodingService
 from cercalia.types.common import Coordinate
 from cercalia.types.reversegeocoding import ReverseGeocodeOptions, TimezoneOptions
 
-
 # Test configuration
 config = CercaliaConfig(
     api_key=os.environ["CERCALIA_API_KEY"],

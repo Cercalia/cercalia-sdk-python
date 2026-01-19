@@ -5,7 +5,7 @@ Supports both environment variables and manual configuration.
 """
 
 import os
-from typing import Any, Optional, Union
+from typing import Any, Dict, Optional, Union
 
 from pydantic import BaseModel, Field
 
@@ -67,7 +67,7 @@ def get_config() -> SDKConfig:
 
 
 def set_config(
-    cercalia: Optional[Union[CercaliaConfig, dict[str, Any]]] = None,
+    cercalia: Optional[Union[CercaliaConfig, Dict[str, Any]]] = None,
     debug: Optional[bool] = None,
 ) -> None:
     """

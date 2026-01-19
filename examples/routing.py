@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, "..")
 
-from cercalia import CercaliaConfig, RoutingService, Coordinate
+from cercalia import CercaliaConfig, Coordinate, RoutingService
 
 # Configuration
 CONFIG = CercaliaConfig(
@@ -59,7 +59,7 @@ def main() -> None:
         )
         print("Raw SDK Response:")
         print(json.dumps(waypoint_route.model_dump(), indent=2, default=str))
-        print(f"\n   Route: Barcelona -> Zaragoza -> Valencia -> Madrid")
+        print("\n   Route: Barcelona -> Zaragoza -> Valencia -> Madrid")
         print(f"   Waypoints: {len(waypoint_route.waypoints) if waypoint_route.waypoints else 0}")
         print(f"   Total distance: {waypoint_route.distance / 1000:.2f} km")
         print(f"   Total duration: {waypoint_route.duration // 60} minutes\n")
@@ -72,10 +72,10 @@ def main() -> None:
 
         diff_km = (without_tolls.distance - with_tolls.distance) / 1000
         diff_min = (without_tolls.duration - with_tolls.duration) / 60
-        print(f"   With tolls (weight=time):")
+        print("   With tolls (weight=time):")
         print(f"     Distance: {with_tolls.distance / 1000:.2f} km")
         print(f"     Duration: {with_tolls.duration // 60} minutes")
-        print(f"   Without tolls (weight=money):")
+        print("   Without tolls (weight=money):")
         print(f"     Distance: {without_tolls.distance / 1000:.2f} km")
         print(f"     Duration: {without_tolls.duration // 60} minutes")
         print(f"   Difference: +{diff_km:.2f} km, +{int(diff_min)} minutes\n")
@@ -104,8 +104,8 @@ def main() -> None:
         )
         print("Raw SDK Response:")
         print(json.dumps(truck_route.model_dump(), indent=2, default=str))
-        print(f"\n   Vehicle: 40t truck (H:4.5m, W:2.55m, L:18m)")
-        print(f"   Network: logistics (net=logistics)")
+        print("\n   Vehicle: 40t truck (H:4.5m, W:2.55m, L:18m)")
+        print("   Network: logistics (net=logistics)")
         print(f"   Distance: {truck_route.distance / 1000:.2f} km")
         print(f"   Duration: {truck_route.duration // 60} minutes")
         print("   Note: Route considers truck restrictions (bridges, tunnels, weight limits)\n")

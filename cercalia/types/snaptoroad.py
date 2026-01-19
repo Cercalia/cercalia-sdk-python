@@ -16,7 +16,7 @@ Example:
     >>> options = SnapToRoadOptions(weight="distance", speeding=True)
 """
 
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -183,5 +183,5 @@ class SnapToRoadResult(BaseModel):
         validate_assignment=True,
     )
 
-    segments: list[SnapToRoadSegment] = Field(..., description="List of road-matched segments")
+    segments: List[SnapToRoadSegment] = Field(..., description="List of road-matched segments")
     total_distance: float = Field(..., description="Total distance in kilometers")

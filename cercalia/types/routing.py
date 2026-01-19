@@ -15,7 +15,7 @@ Example:
     ... )
 """
 
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -130,10 +130,10 @@ class RouteResult(BaseModel):
     wkt: str = Field(..., description="Route geometry as WKT MULTILINESTRING")
     distance: float = Field(..., description="Total distance in meters")
     duration: float = Field(..., description="Total duration in seconds")
-    steps: Optional[list[RouteStep]] = Field(None, description="Turn-by-turn instructions")
+    steps: Optional[List[RouteStep]] = Field(None, description="Turn-by-turn instructions")
     origin: Coordinate = Field(..., description="Route origin coordinate")
     destination: Coordinate = Field(..., description="Route destination coordinate")
-    waypoints: Optional[list[Coordinate]] = Field(None, description="Intermediate waypoints")
+    waypoints: Optional[List[Coordinate]] = Field(None, description="Intermediate waypoints")
     toll_cost: Optional[float] = Field(None, description="Total toll cost")
     currency: Optional[str] = Field(None, description="Currency for toll cost")
 
@@ -294,4 +294,4 @@ class RoutingOptions(BaseModel):
     avoid_truck_width: Optional[bool] = Field(None, description="Avoid roads with width restrictions")
 
     # Waypoints (for convenience, can also be passed directly to calculate_route)
-    waypoints: Optional[list[Coordinate]] = Field(None, description="Intermediate waypoints")
+    waypoints: Optional[List[Coordinate]] = Field(None, description="Intermediate waypoints")

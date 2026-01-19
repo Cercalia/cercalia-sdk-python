@@ -6,7 +6,7 @@ Cercalia InsideGeoms API. Essential for delivery zone validation, fleet
 monitoring, and location-based alerts.
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import (
@@ -46,6 +46,10 @@ class GeofencingService(CercaliaClient):
     - Restricted zone monitoring
     """
 
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Geofencing"
+
     def __init__(self, config: CercaliaConfig) -> None:
         """
         Initialize the Geofencing service.
@@ -57,8 +61,8 @@ class GeofencingService(CercaliaClient):
 
     def check(
         self,
-        shapes: list[GeofenceShape],
-        points: list[GeofencePoint],
+        shapes: List[GeofenceShape],
+        points: List[GeofencePoint],
         options: Optional[GeofenceOptions] = None,
     ) -> GeofenceResult:
         """
@@ -86,7 +90,7 @@ class GeofencingService(CercaliaClient):
 
         options = options or GeofenceOptions()
 
-        params: dict[str, str] = {"cmd": "insidegeoms"}
+        params: Dict[str, str] = {"cmd": "insidegeoms"}
 
         # Build geoms parameter: [WKT|ID],[WKT|ID],...
         params["geoms"] = self._build_geoms_string(shapes)
@@ -108,9 +112,9 @@ class GeofencingService(CercaliaClient):
 
     def check_point(
         self,
-        shapes: list[GeofenceShape],
+        shapes: List[GeofenceShape],
         point: Coordinate,
-    ) -> list[str]:
+    ) -> List[str]:
         """
         Check if a single point is inside any of the given shapes.
 
@@ -173,8 +177,8 @@ class GeofencingService(CercaliaClient):
     def filter_points_in_shape(
         self,
         shape: GeofenceShape,
-        points: list[GeofencePoint],
-    ) -> list[GeofencePoint]:
+        points: List[GeofencePoint],
+    ) -> List[GeofencePoint]:
         """
         Filter points to only those inside a shape.
 
@@ -252,14 +256,14 @@ class GeofencingService(CercaliaClient):
     # PRIVATE HELPERS
     # ============================================
 
-    def _build_geoms_string(self, shapes: list[GeofenceShape]) -> str:
+    def _build_geoms_string(self, shapes: List[GeofenceShape]) -> str:
         """
         Build the geoms parameter string from shapes.
         Format: [WKT|ID],[WKT|ID],...
         """
         return ",".join(f"[{s.wkt}|{s.id}]" for s in shapes)
 
-    def _build_molist_string(self, points: list[GeofencePoint]) -> str:
+    def _build_molist_string(self, points: List[GeofencePoint]) -> str:
         """
         Build the molist parameter string from points.
         Format: [lng,lat|ID],[lng,lat|ID],...
@@ -268,7 +272,7 @@ class GeofencingService(CercaliaClient):
 
     def _map_response(
         self,
-        data: dict[str, Any],
+        data: Dict[str, Any],
         total_shapes: int,
         total_points: int,
     ) -> GeofenceResult:
@@ -308,7 +312,7 @@ class GeofencingService(CercaliaClient):
             total_shapes_checked=total_shapes,
         )
 
-    def _map_geometry(self, g: dict[str, Any]) -> GeofenceMatch:
+    def _map_geometry(self, g: Dict[str, Any]) -> GeofenceMatch:
         """
         Map a single geometry from the Cercalia response to a GeofenceMatch.
 
@@ -320,7 +324,7 @@ class GeofencingService(CercaliaClient):
         shape_id = get_cercalia_attr(g, "id") or ""
         shape_wkt = get_cercalia_value(g.get("wkt")) or ""
 
-        points_inside: list[GeofencePointMatch] = []
+        points_inside: List[GeofencePointMatch] = []
 
         molist = g.get("molist")
         if molist and molist.get("mo"):
@@ -333,7 +337,7 @@ class GeofencingService(CercaliaClient):
             points_inside=points_inside,
         )
 
-    def _map_point(self, mo: dict[str, Any]) -> GeofencePointMatch:
+    def _map_point(self, mo: Dict[str, Any]) -> GeofencePointMatch:
         """
         Map a single point (mo) from the Cercalia response.
 

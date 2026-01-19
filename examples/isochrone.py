@@ -19,7 +19,7 @@ from cercalia import (
     Coordinate,
     IsochroneService,
 )
-from cercalia.types.isochrone import IsochroneOptions, IsochroneMultipleOptions
+from cercalia.types.isochrone import IsochroneMultipleOptions, IsochroneOptions
 
 # Configuration
 CONFIG = CercaliaConfig(
@@ -95,7 +95,7 @@ def main() -> None:
 
         print("   Raw SDK Response:")
         print(json.dumps(convex_result.model_dump(), indent=2, default=str))
-        print(f"\n   Method: convexhull (simplified shape)")
+        print("\n   Method: convexhull (simplified shape)")
         print(f"   WKT polygon length: {len(convex_result.wkt)} characters")
         print("   Compare with concavehull for accuracy vs performance trade-off\n")
 

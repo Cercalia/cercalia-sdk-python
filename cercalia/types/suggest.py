@@ -13,7 +13,7 @@ Example:
     ... )
 """
 
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -348,7 +348,7 @@ class SuggestOptions(BaseModel):
     language: Optional[str] = Field(None, description="Language code for results")
     center: Optional[Coordinate] = Field(None, description="Center point for proximity search")
     radius: Optional[float] = Field(None, description="Search radius in meters")
-    poi_categories: Optional[list[str]] = Field(None, description="POI category codes filter")
+    poi_categories: Optional[List[str]] = Field(None, description="POI category codes filter")
 
 
 class SuggestGeocodeOptions(BaseModel):

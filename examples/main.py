@@ -13,9 +13,9 @@ sys.path.insert(0, "..")
 
 from cercalia import (
     CercaliaConfig,
+    Coordinate,
     GeocodingService,
     RoutingService,
-    Coordinate,
 )
 from cercalia.types import GeocodingOptions
 

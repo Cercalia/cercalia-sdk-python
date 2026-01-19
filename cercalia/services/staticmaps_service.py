@@ -12,7 +12,7 @@ Example:
     >>> print(result.image_url)
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 import requests
@@ -50,8 +50,9 @@ class StaticMapsService(CercaliaClient):
     https://docs.cercalia.com/docs/cercalia-webservices/static-maps/
     """
 
-    MAX_WIDTH = 1680
-    MAX_HEIGHT = 1280
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "StaticMaps"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """Initialize the Static Maps service."""
@@ -82,7 +83,7 @@ class StaticMapsService(CercaliaClient):
             >>> print(result.image_url)
         """
         coord_system = options.coordinate_system or "gdd"
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "map",
             "mocs": coord_system,
             "cs": coord_system,
@@ -146,7 +147,7 @@ class StaticMapsService(CercaliaClient):
                                 f"[DEBUG] StaticMaps: Using candidate {first_candidate.get('@desc')} "
                                 f"with ctc={ctc_param.get('@value')} for image"
                             )
-                            new_params: dict[str, str] = {
+                            new_params: Dict[str, str] = {
                                 "cmd": "map",
                                 "mocs": options.coordinate_system or "gdd",
                                 "ctc": ctc_param["@value"],
@@ -371,7 +372,7 @@ class StaticMapsService(CercaliaClient):
 
     def generate_map_with_polyline(
         self,
-        coordinates: list[Coordinate],
+        coordinates: List[Coordinate],
         outline_color: Optional[RGBAColor] = None,
         outline_size: Optional[int] = None,
         width: Optional[int] = None,
@@ -420,7 +421,7 @@ class StaticMapsService(CercaliaClient):
 
     def generate_map_with_markers(
         self,
-        markers: list[StaticMapMarker],
+        markers: List[StaticMapMarker],
         width: Optional[int] = None,
         height: Optional[int] = None,
     ) -> StaticMapResult:
@@ -627,8 +628,8 @@ class StaticMapsService(CercaliaClient):
         height: Optional[int] = None,
         extent: Optional[StaticMapExtent] = None,
         center: Optional[Coordinate] = None,
-        markers: Optional[list[StaticMapMarker]] = None,
-        shapes: Optional[list[StaticMapShape]] = None,
+        markers: Optional[List[StaticMapMarker]] = None,
+        shapes: Optional[List[StaticMapShape]] = None,
     ) -> StaticMapResult:
         """
         Generate map and return image data directly.
@@ -664,7 +665,7 @@ class StaticMapsService(CercaliaClient):
     # Private Helper Methods
     # ============================================
 
-    def _parse_map_response(self, data: dict[str, Any]) -> StaticMapResult:
+    def _parse_map_response(self, data: Dict[str, Any]) -> StaticMapResult:
         """Parse map response into StaticMapResult."""
         map_data = data["map"]
         img = map_data["img"]
@@ -720,7 +721,7 @@ class StaticMapsService(CercaliaClient):
             return f"{color.r},{color.g},{color.b},{color.a}"
         return f"{color.r},{color.g},{color.b}"
 
-    def _format_markers(self, markers: list[StaticMapMarker]) -> str:
+    def _format_markers(self, markers: List[StaticMapMarker]) -> str:
         """
         Format markers for molist parameter.
         Format: [Y,X|icon],[Y,X|icon],...
@@ -734,7 +735,7 @@ class StaticMapsService(CercaliaClient):
                 formatted.append(f"[{coord}]")
         return ",".join(formatted)
 
-    def _format_shapes(self, shapes: list[StaticMapShape]) -> str:
+    def _format_shapes(self, shapes: List[StaticMapShape]) -> str:
         """
         Format shapes for shape parameter.
         Format: [outline color|outline size|fill color|shape type|specific params],...

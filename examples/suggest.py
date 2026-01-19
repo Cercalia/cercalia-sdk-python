@@ -21,7 +21,7 @@ from cercalia import (
     Coordinate,
     SuggestService,
 )
-from cercalia.types.suggest import SuggestOptions, SuggestGeocodeOptions
+from cercalia.types.suggest import SuggestGeocodeOptions, SuggestOptions
 
 # Configuration
 CONFIG = CercaliaConfig(
@@ -144,10 +144,10 @@ def main() -> None:
 
             print("   Raw SDK Response:")
             print(json.dumps(geocoded.model_dump(), indent=2, default=str))
-            print(f"\n   GOLDEN RULES COMPLIANCE CHECK:")
+            print("\n   GOLDEN RULES COMPLIANCE CHECK:")
             print(f"   Formatted Address: {geocoded.formatted_address}")
             print(f"   Coordinates: {geocoded.coord.lat}, {geocoded.coord.lng}")
-            print(f"\n   CODE INTEGRITY (Rule #2):")
+            print("\n   CODE INTEGRITY (Rule #2):")
             print(f"   Street: {geocoded.street_name} -> Code: {geocoded.street_code}")
             print(f"   City: {geocoded.city_name} -> Code: {geocoded.city_code}")
             print(

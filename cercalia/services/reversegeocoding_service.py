@@ -4,7 +4,7 @@ Reverse geocoding service for Cercalia SDK.
 Provides coordinate to address conversion, timezone lookup, and polygon intersection queries.
 """
 
-from typing import Any, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import ensure_cercalia_array, get_cercalia_attr, get_cercalia_value
@@ -36,6 +36,10 @@ class ReverseGeocodingService(CercaliaClient):
         >>> result = service.reverse_geocode(Coordinate(lat=41.3874, lng=2.1700))
         >>> print(result.ge.municipality)  # "Barcelona"
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "ReverseGeocoding"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -72,9 +76,9 @@ class ReverseGeocodingService(CercaliaClient):
 
     def reverse_geocode_batch(
         self,
-        coords: list[Coordinate],
+        coords: List[Coordinate],
         options: Optional[ReverseGeocodeOptions] = None,
-    ) -> list[ReverseGeocodeResult]:
+    ) -> List[ReverseGeocodeResult]:
         """
         Reverse geocode multiple coordinates in a single request.
 
@@ -102,7 +106,7 @@ class ReverseGeocodingService(CercaliaClient):
 
         options = options or ReverseGeocodeOptions()
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
         }
@@ -178,7 +182,7 @@ class ReverseGeocodingService(CercaliaClient):
         self,
         wkt: str,
         level: Literal["ct", "mun", "subreg", "reg"] = "mun",
-    ) -> list[ReverseGeocodeResult]:
+    ) -> List[ReverseGeocodeResult]:
         """
         Get regions/municipalities intersecting a polygon (WKT).
 
@@ -193,7 +197,7 @@ class ReverseGeocodingService(CercaliaClient):
             >>> wkt = "POLYGON((2.10 41.35, 2.20 41.35, 2.20 41.45, 2.10 41.45, 2.10 41.35))"
             >>> results = service.get_intersecting_regions(wkt, "mun")
         """
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "cs": "4326",
             "wkt": wkt,
@@ -237,7 +241,7 @@ class ReverseGeocodingService(CercaliaClient):
         """
         options = options or TimezoneOptions()
 
-        params: dict[str, str] = {
+        params: Dict[str, str] = {
             "cmd": "prox",
             "mocs": "gdd",
             "mo": f"{coord.lat},{coord.lng}",
@@ -493,7 +497,7 @@ class ReverseGeocodingService(CercaliaClient):
             return None
 
         t = type_val.lower()
-        level_map: dict[str, GeocodingLevel] = {
+        level_map: Dict[str, GeocodingLevel] = {
             "adr": "adr",
             "cadr": "adr",
             "st": "st",

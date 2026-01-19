@@ -5,7 +5,7 @@ This service downloads polygon geometries of administrative/geographic elements
 such as municipalities, regions, postal codes, and points of interest.
 """
 
-from typing import Any, Optional
+from typing import Any, Dict, Optional
 
 from ..config import CercaliaConfig
 from ..types.api_response import get_cercalia_attr, get_cercalia_value
@@ -36,6 +36,10 @@ class GeomentService(CercaliaClient):
     - Transparency of geometry type via level field
     - Strict coordinate handling (no defaults)
     """
+
+    def _service_name(self) -> str:
+        """Return the name of the service for logging purposes."""
+        return "Geoment"
 
     def __init__(self, config: CercaliaConfig) -> None:
         """
@@ -69,7 +73,7 @@ class GeomentService(CercaliaClient):
                 GeomentMunicipalityOptions(subregc='ESP28', tolerance=0)
             )
         """
-        params: dict[str, str] = {}
+        params: Dict[str, str] = {}
 
         if options.munc:
             params["munc"] = options.munc
@@ -99,7 +103,7 @@ class GeomentService(CercaliaClient):
                 GeomentPostalCodeOptions(pcode='28001', ctryc='ESP', tolerance=0)
             )
         """
-        params: dict[str, str] = {"pcode": options.pcode}
+        params: Dict[str, str] = {"pcode": options.pcode}
 
         if options.ctryc:
             params["ctryc"] = options.ctryc
@@ -124,7 +128,7 @@ class GeomentService(CercaliaClient):
                 GeomentPoiOptions(poic='POI123456', tolerance=0)
             )
         """
-        params: dict[str, str] = {"poic": options.poic}
+        params: Dict[str, str] = {"poic": options.poic}
 
         if options.tolerance is not None:
             params["tolerance"] = str(options.tolerance)
@@ -133,7 +137,7 @@ class GeomentService(CercaliaClient):
 
     def _fetch_geometry(
         self,
-        params: dict[str, str],
+        params: Dict[str, str],
         element_type: GeographicElementType,
     ) -> GeographicElementResult:
         """
@@ -163,7 +167,7 @@ class GeomentService(CercaliaClient):
                 raise ValueError("No geographic elements found in response")
 
             # Handle array vs single object (Cercalia inconsistency)
-            element: dict[str, Any]
+            element: Dict[str, Any]
             if isinstance(elements_container, list):
                 element = elements_container[0]
             else:
@@ -197,7 +201,7 @@ class GeomentService(CercaliaClient):
             logger.error(f"[GeomentService] Error: {e}")
             raise
 
-    def _extract_wkt(self, element: dict[str, Any]) -> Optional[str]:
+    def _extract_wkt(self, element: Dict[str, Any]) -> Optional[str]:
         """
         Extract WKT from element, handling multiple response formats.
         """

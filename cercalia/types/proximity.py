@@ -15,7 +15,7 @@ Example:
     ... )
 """
 
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -57,7 +57,7 @@ class ProximityOptions(BaseModel):
 
     center: Coordinate = Field(..., description="Center coordinate for the search")
     count: Optional[int] = Field(None, description="Maximum number of results")
-    categories: Optional[list[str]] = Field(None, description="POI category codes to search for")
+    categories: Optional[List[str]] = Field(None, description="POI category codes to search for")
     max_radius: Optional[int] = Field(None, description="Maximum search radius in meters")
     include_routing: Optional[bool] = Field(None, description="Include routing information")
     route_weight: Optional[Literal["time", "distance"]] = Field(
@@ -150,6 +150,6 @@ class ProximityResult(BaseModel):
         validate_assignment=True,
     )
 
-    items: list[ProximityItem] = Field(..., description="List of proximity items")
+    items: List[ProximityItem] = Field(..., description="List of proximity items")
     center: Coordinate = Field(..., description="Search center coordinate")
     total_found: int = Field(..., description="Total number of items found")

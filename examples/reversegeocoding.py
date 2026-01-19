@@ -50,7 +50,7 @@ def main() -> None:
         if address_result:
             print("   Raw SDK Response:")
             print(json.dumps(address_result.model_dump(), indent=2, default=str))
-            print(f"\n   Found address:")
+            print("\n   Found address:")
             print(f"   Name: {address_result.ge.name}")
             print(f"   ID: {address_result.ge.id}")
             if address_result.ge.street:

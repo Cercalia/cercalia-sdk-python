@@ -19,9 +19,9 @@ sys.path.insert(0, "..")
 from cercalia import (
     CercaliaConfig,
     Coordinate,
-    StaticMapsService,
-    StaticMapMarker,
     RGBAColor,
+    StaticMapMarker,
+    StaticMapsService,
 )
 
 # Configuration

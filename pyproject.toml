@@ -80,7 +80,7 @@ line-length = 100
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+select = ["E", "F", "I", "N", "W", "B", "C4", "SIM"]
 ignore = ["E501"]
 
 [tool.coverage.run]

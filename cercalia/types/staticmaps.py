@@ -19,7 +19,7 @@ Example:
     ... )
 """
 
-from typing import Literal, Optional, Union
+from typing import List, Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -324,7 +324,7 @@ class StaticMapPolyline(StaticMapShapeBase):
     )
 
     type: Literal["POLYLINE"] = "POLYLINE"
-    coordinates: list[Coordinate] = Field(
+    coordinates: List[Coordinate] = Field(
         ..., description="List of coordinates forming the polyline"
     )
 
@@ -423,8 +423,8 @@ class StaticMapOptions(BaseModel):
     extent: Optional[StaticMapExtent] = Field(None, description="Map extent")
     center: Optional[Coordinate] = Field(None, description="Center coordinate")
     label_op: Optional[Literal[0, 1]] = Field(None, description="Label operation (0 or 1)")
-    markers: Optional[list[StaticMapMarker]] = Field(None, description="List of markers")
-    shapes: Optional[list[StaticMapShape]] = Field(None, description="List of shapes")
+    markers: Optional[List[StaticMapMarker]] = Field(None, description="List of markers")
+    shapes: Optional[List[StaticMapShape]] = Field(None, description="List of shapes")
     return_image: bool = Field(False, description="Return image data directly")
 
 
